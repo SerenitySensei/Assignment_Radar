@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88" role="img" aria-label="Assignment Radar">
+  <rect width="88" height="88" rx="18" fill="#2B0A3D"/>
+  <path d="M0 70 88 18v70H0z" fill="#0070AD" opacity=".95"/>
+  <path d="M0 88 88 36v52H0z" fill="#12ABDB" opacity=".82"/>
+  <circle cx="44" cy="44" r="28" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".8"/>
+  <circle cx="44" cy="44" r="17" fill="none" stroke="#F5F5F7" stroke-width="3" opacity=".9"/>
+  <circle cx="44" cy="44" r="5" fill="#F53B53"/>
+  <path d="M44 44 69 30" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M44 16v56M16 44h56" stroke="#ffffff" stroke-width="2" opacity=".28"/>
+</svg>

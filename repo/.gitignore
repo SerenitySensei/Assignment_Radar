@@ -1,0 +1,8 @@
+# Local database with assignment data
+data/*.sqlite
+data/*.sqlite-shm
+data/*.sqlite-wal
+
+# Python cache
+__pycache__/
+*.pyc

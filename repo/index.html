@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Assignment Radar</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <img src="assets/radar.svg" alt="" width="44" height="44">
+          <div>
+            <h1>Assignment Radar</h1>
+            <p id="sourceLabel">Ingen logg inläst</p>
+          </div>
+        </div>
+        <label class="file-button">
+          <input id="fileInput" type="file" accept=".xlsx,.xls,.csv">
+          <span>Välj Excel</span>
+        </label>
+        <label class="file-button">
+          <input id="docInput" type="file" accept=".txt,.md">
+          <span>Välj dokument</span>
+        </label>
+      </header>
+
+      <section class="metrics" aria-label="Sammanfattning">
+        <article class="metric inbox">
+          <span>Inbox</span>
+          <strong id="inboxCount">0</strong>
+        </article>
+        <article class="metric cv">
+          <span>Skriv CV</span>
+          <strong id="cvCount">0</strong>
+        </article>
+        <article class="metric answered">
+          <span>Svarat</span>
+          <strong id="answeredCount">0</strong>
+        </article>
+        <article class="metric inactive">
+          <span>Inte aktuella</span>
+          <strong id="inactiveCount">0</strong>
+        </article>
+        <article class="metric total">
+          <span>Totalt</span>
+          <strong id="totalCount">0</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <aside class="controls">
+          <div class="search-wrap">
+            <input id="searchInput" type="search" placeholder="Sök kund, roll, status eller kommentar">
+          </div>
+          <div class="segments" aria-label="Statusfilter">
+            <button class="segment active" data-filter="all" type="button">Alla</button>
+            <button class="segment" data-filter="inbox" type="button">Inbox</button>
+            <button class="segment" data-filter="cv" type="button">CV</button>
+            <button class="segment" data-filter="answered" type="button">Svarat</button>
+            <button class="segment" data-filter="inactive" type="button">Ej aktuell</button>
+          </div>
+          <div id="statusMessage" class="status-message">
+            Ladda in uppdragsloggen för att visa radarna.
+          </div>
+        </aside>
+
+        <section class="board" aria-label="Uppdrag">
+          <div class="column inbox">
+            <header>
+              <h2>Inbox</h2>
+              <span id="inboxVisible">0</span>
+            </header>
+            <div id="inboxList" class="cards"></div>
+          </div>
+          <div class="column cv">
+            <header>
+              <h2>Ska skriva CV</h2>
+              <span id="cvVisible">0</span>
+            </header>
+            <div id="cvList" class="cards"></div>
+          </div>
+          <div class="column answered">
+            <header>
+              <h2>Svarat på</h2>
+              <span id="answeredVisible">0</span>
+            </header>
+            <div id="answeredList" class="cards"></div>
+          </div>
+          <div class="column inactive">
+            <header>
+              <h2>Inte aktuella</h2>
+              <span id="inactiveVisible">0</span>
+            </header>
+            <div id="inactiveList" class="cards"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="detailDialog">
+      <div class="dialog-head">
+        <div>
+          <p id="detailStatus"></p>
+          <h3 id="detailTitle"></h3>
+        </div>
+        <button id="closeDialog" class="icon-button" type="button" aria-label="Stäng">x</button>
+      </div>
+      <dl id="detailFields"></dl>
+      <div class="dialog-actions">
+        <button id="saveDetails" class="primary-button" type="button">Spara ändringar</button>
+      </div>
+    </dialog>
+
+    <template id="assignmentTemplate">
+      <article class="assignment-card">
+        <div class="card-top">
+          <span class="pill"></span>
+          <time></time>
+        </div>
+        <h3></h3>
+        <p class="customer"></p>
+        <p class="reason"></p>
+        <button class="folder-link" type="button" hidden>Öppna mapp</button>
+      </article>
+    </template>
+  </body>
+</html>
